@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f4f3ef">
+  <meta name="description" content="工程心海：面向工程心理学 W1-W10 学习与信号检测论深挖的课程智能体。">
+  <title>工程心海 · 工程心理学学习智能体</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <canvas id="dots-background" aria-hidden="true"></canvas>
+
+  <header class="topbar">
+    <div class="brand mono">
+      <b>工程心海</b>
+      <span>W01-W10</span>
+      <small id="version-badge"></small>
+    </div>
+    <nav class="nav" aria-label="页面导航">
+      <button id="course-button" type="button">课程航线</button>
+      <button id="new-button" type="button">新对话</button>
+    </nav>
+  </header>
+
+  <main id="hero" class="hero">
+    <div class="hero-inner">
+      <div class="eyebrow mono">COURSE COMPANION / SIGNAL DETECTION</div>
+      <h1>今天想弄懂什么？</h1>
+      <p class="lede">先给一句话结论，再解释关键区别，最后回到课件。</p>
+
+      <div id="setup-note" class="setup-note" hidden>
+        <span class="mono">SETUP</span>
+        请在 <code>config.js</code> 中填入课程项目码，然后再开始对话。
+      </div>
+
+      <form id="hero-form" class="prompt glass">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 5 5"/></svg>
+        <textarea id="hero-input" rows="1" maxlength="8000" autocomplete="off" placeholder="问一个工程心理学问题" aria-label="输入工程心理学问题"></textarea>
+        <button class="send" type="submit" aria-label="发送问题">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+      </form>
+      <div class="hint"><span>Enter 发送 · Shift+Enter 换行</span><span id="hero-count"></span></div>
+
+      <div class="suggestions">
+        <button type="button" data-question="什么是信号检测论？请结合雷达或医疗场景解释。">
+          <span class="index">01</span>
+          <b>解释概念</b>
+          <p>把术语放回具体场景，先说明它解决什么问题。</p>
+        </button>
+        <button type="button" data-question="d′ 和 c 有什么区别？为什么击中率高不一定代表敏感性强？">
+          <span class="index">02</span>
+          <b>辨析术语</b>
+          <p>对照容易混淆的概念，指出判断方向和常见误区。</p>
+        </button>
+        <button type="button" data-question="ICU 警报为什么会出现狼来了效应？请提出两条设计改进。">
+          <span class="index">03</span>
+          <b>联系设计案例</b>
+          <p>从课程理论走到界面、警报和安全设计。</p>
+        </button>
+      </div>
+      <p class="privacy">对话会被课程服务器记录，请勿输入姓名、学号或其他个人信息。AI 可能出错，请核对课程课件。</p>
+    </div>
+  </main>
+
+  <section id="chat" class="chat" hidden>
+    <div class="chat-inner">
+      <div class="chat-title">
+        <h2>课程对话</h2>
+        <p class="mono" id="chat-context">SIGNAL DETECTION / W03-W04</p>
+      </div>
+      <div id="messages" class="messages" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <form id="chat-form" class="composer" hidden>
+    <div class="prompt glass">
+      <textarea id="chat-input" rows="1" maxlength="8000" autocomplete="off" placeholder="继续追问，或换一个概念" aria-label="继续提问"></textarea>
+      <button class="send" type="submit" aria-label="发送问题">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </button>
+    </div>
+    <div class="hint"><span>回答会附带课程出处</span><span id="chat-count"></span></div>
+  </form>
+
+  <div class="dock glass" aria-label="背景控制">
+    <button id="motion-button" type="button" aria-label="暂停鱼群动画" title="暂停鱼群动画">
+      <svg id="motion-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg>
+    </button>
+    <span class="mode mono">DOTS</span>
+  </div>
+
+  <div id="scrim" class="scrim" hidden></div>
+  <aside id="drawer" class="drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" hidden></aside>
+  <div id="status" class="sr-only" role="status" aria-live="polite"></div>
+
+  <script src="./config.js"></script>
+  <script src="./agent.js"></script>
+  <script src="./chat.js"></script>
+  <script src="./vendor/character-ocean/character-ocean-background.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
