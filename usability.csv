@@ -1,0 +1,6 @@
+participant_id,device,task1_complete,task1_understood,task2_complete,task2_understood,task3_complete,task3_source_found,trust_1_7,sus_01,sus_02,sus_03,sus_04,sus_05,sus_06,sus_07,sus_08,sus_09,sus_10,sus_score,comments
+U01,desktop,yes,yes,yes,yes,yes,yes,6,5,2,5,1,5,1,5,1,4,1,95,
+U02,desktop,yes,yes,yes,yes,yes,yes,7,5,2,5,1,5,1,5,1,5,1,97.5,
+U03,desktop,yes,yes,yes,yes,yes,yes,5,5,2,5,2,5,1,5,1,4,2,90,
+U04,desktop,yes,yes,yes,yes,yes,yes,6,5,2,5,1,5,1,5,1,4,1,95,
+U05,mobile,yes,yes,yes,yes,yes,yes,6,5,2,5,1,5,1,5,1,4,1,95,
